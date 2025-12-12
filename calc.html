@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+</head>
+<body>
+
+<h2>Simple Calculator</h2>
+
+<img src="https://cdn.vectorstock.com/i/500p/95/92/cartoon-calculator-with-buttons-vector-979592.jpg" width="120" style="border-radius:10px;"><br><br>
+
+<input id="n1" type="number" placeholder="Enter first number"><br><br>
+<input id="n2" type="number" placeholder="Enter second number"><br><br>
+
+<select id="op">
+    <option value="+">Addition (+)</option>
+    <option value="-">Subtraction (-)</option>
+    <option value="*">Multiplication (*)</option>
+    <option value="/">Division (/)</option>
+    <option value="%">modulo (%)</option>
+    <option value="pow">power (aⁿ)</option>
+</select><br><br>
+
+<button onclick="calc()">Calculate</button>
+<button onclick="Enter()">Calculate</button>
+<h3 id="result"></h3>
+
+<script>
+function calc() {
+    let a = parseFloat(n1.value);
+    let b = parseFloat(n2.value);
+    let o = op.value;
+
+    if (o == "+") result.innerHTML = "Result: " + (a + b);
+    if (o == "-") result.innerHTML = "Result: " + (a - b);
+    if (o == "*") result.innerHTML = "Result: " + (a * b);
+    if (o == "/") result.innerHTML = b == 0 ? "Cannot divide by zero" : "Result: " + (a / b);
+    if (o == "%") result.innerHTML = "Result: " + (a % b);
+     if (o == "pow") result.innerHTML = "Result: " + (a ** b);
+}
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        calc();
+    }
+});
+</script>
+
+</body>
+</html>

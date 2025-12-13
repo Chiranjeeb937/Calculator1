@@ -22,11 +22,13 @@
 </select><br><br>
 
 <button onclick="calc()">Calculate</button>
+
 <h3 id="result"></h3>
 <img id="doneImg"
      src="https://thumbs.dreamstime.com/b/well-done-written-white-chalk-blackboard-five-gold-stars-woman-s-hand-giving-thumbs-up-58288290.jpg"
      width="120"
      style="display:none; margin-top:10px; border-radius:10px;">
+
 <script>
 function calc() {
     let a = parseFloat(n1.value);
@@ -39,17 +41,14 @@ function calc() {
     if (o == "/") result.innerHTML = b == 0 ? "Cannot divide by zero" : "Result: " + (a / b);
     if (o == "%") result.innerHTML = "Result: " + (a % b);
      if (o == "pow") result.innerHTML = "Result: " + (a ** b);
-    document.getElementById("doneImg").style.display = "block";
-}
+      document.getElementById("doneImg").style.display = "block";
 }
 document.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
         calc();
-    }
+     }
 });
 </script>
 
 </body>
 </html>
-
-
